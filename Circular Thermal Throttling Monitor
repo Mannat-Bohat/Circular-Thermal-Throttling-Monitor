@@ -1,0 +1,18 @@
+// Circular Thermal Throttling Monitor
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
+
+int main() {
+    vector<int> temps = {65, 72, 85, 91, 94, 88, 76};
+    vector<int> buf(3, 60);
+    int idx = 0;
+    for (int t : temps) {
+        buf[idx++ % 3] = t;
+        double avg = accumulate(buf.begin(), buf.end(), 0.0) / 3.0;
+        cout << "Temp: " << t << "C | Rolling Avg: " << avg 
+             << (avg > 85.0 ? " [THROTTLE]\n" : " [OK]\n");
+    }
+    return 0;
+}
